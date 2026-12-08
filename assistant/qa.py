@@ -128,12 +128,18 @@ def _annual_leave_summary(
 
     total = sum(entitlements.values())
     total_text = f"{total:g}"
-    answer_text = (
-        f"You get {total_text} days across the regular annual leave balances: "
-        f"{entitlements['casual']:g} casual + "
-        f"{entitlements['earned']:g} earned + {entitlements['sick']:g} sick "
-        "leave per year."
+    count_requested = bool(
+        re.search(r"\bhow many\b|\bcount\b|\bnumber of\b|\btotal\b", question, re.IGNORECASE)
     )
+    if count_requested:
+        answer_text = f"{total_text} days"
+    else:
+        answer_text = (
+            f"You get {total_text} days across the regular annual leave balances: "
+            f"{entitlements['casual']:g} casual + "
+            f"{entitlements['earned']:g} earned + {entitlements['sick']:g} sick "
+            "leave per year."
+        )
     cited_sections = "; ".join(
         source_titles[leave_type] for leave_type in ("casual", "earned", "sick")
     )

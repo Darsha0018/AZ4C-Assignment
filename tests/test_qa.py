@@ -33,10 +33,16 @@ def test_generic_annual_paid_leave_question_summarizes_annual_balances():
     assert result["section"].startswith("4.1")
     assert "4.2" in result["section"]
     assert "4.3" in result["section"]
-    assert result["answer"] == (
-        "You get 43 days across the regular annual leave balances: "
-        "8 casual + 24 earned + 11 sick leave per year."
-    )
+    assert result["answer"] == "43 days"
+
+
+def test_paid_leave_count_question_returns_only_the_count():
+    result = answer("give me count of exact paid leave")
+
+    assert result["answer"] == "43 days"
+    assert result["section"].startswith("4.1")
+    assert "4.2" in result["section"]
+    assert "4.3" in result["section"]
 
 
 def test_unspecified_paid_leave_does_not_match_marriage_leave():
